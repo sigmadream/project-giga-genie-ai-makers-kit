@@ -1,0 +1,8 @@
+.DS_Store
+.commandcode/
+
+rust/target/
+models/
+
+*.swp
+*.swo

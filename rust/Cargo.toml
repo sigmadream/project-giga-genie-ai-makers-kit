@@ -1,0 +1,14 @@
+[package]
+name = "rasp4"
+version = "0.1.0"
+edition = "2021"
+description = "Rust controls for the KT GiGA Genie AI Makers Kit on Raspberry Pi 4"
+
+[dependencies]
+alsa = "0.9"
+gpiocdev = "0.8"
+vosk = "0.3"
+
+[[bin]]
+name = "aimk"
+path = "src/main.rs"

@@ -1,0 +1,35 @@
+# rasp4 — 로컬 받아쓰기 구현
+
+목표는 이 장치에서 네트워크 없이 동작하는 한국어 받아쓰기를 만들고, 조립된 마이크와 스피커를 충분히 활용하는 것입니다. 코드는 Rust로 작성합니다.
+
+## 문서
+
+- [하드웨어와 연결 상태](./docs/hardware.md)
+- [빌드와 배포](./docs/build.md)
+- [받아쓰기 구현](./docs/dictation.md)
+- [테스트 체크리스트](./docs/test-plan.md)
+- [문제 해결](./docs/troubleshooting.md)
+
+## 빠른 시작
+
+장치(`pi@192.168.50.196`)에서 프로젝트 폴더로 이동한 뒤 실행합니다.
+
+```
+cd ~/rasp4
+./rust/target/debug/aimk status          # 하드웨어 상태 요약
+./rust/target/debug/aimk dictate 5       # 5초 받아쓰기
+./rust/target/debug/aimk listen 20       # 무음 감지까지 받아쓰기
+./rust/target/debug/aimk echo 3          # 3초 녹음 후 스피커로 재생
+```
+
+받아쓰기는 모델 경로를 프로젝트 폴더 기준으로 찾으므로 `~/rasp4`에서 실행해야 합니다.
+
+## 현재 상태
+
+- 마이크 입력, 스피커 출력, 버튼, LED, 앰프 제어를 모두 Rust로 제어합니다.
+- 받아쓰기는 Vosk 한국어 소형 모델로 로컬에서 동작합니다. 네트워크가 없어도 됩니다.
+- KT 기가지니 클라우드 API는 서비스가 종료되어 사용하지 않습니다.
+
+## 기존 자료
+
+`python/`, `nodejs/`, `driver/`, `lib/`, `data/`는 원본 KT 배포 자료입니다. 하드웨어 제어 방식과 API 구조를 확인하기 위한 참고 자료이며 실행 대상이 아닙니다. 자세한 판단 근거는 [하드웨어 문서](./docs/hardware.md)에 정리했습니다.
