@@ -20,6 +20,9 @@ pub fn record(seconds: u64, device: &str) -> io::Result<Vec<i16>> {
                     let count = frames_read * frames.channels as usize;
                     recorded.extend_from_slice(&buffer[..count]);
                 }
+                Err(err) if audio::is_overrun(&err) => {
+                    audio::recover(&pcm)?;
+                }
                 Err(err) => return Err(audio::to_io(err)),
             },
             Err(err) => return Err(audio::to_io(err)),

@@ -54,3 +54,14 @@ pub fn db(amplitude: f64) -> f64 {
     }
     20.0 * (amplitude / i16::MAX as f64).log10()
 }
+
+pub fn is_overrun(err: &alsa::Error) -> bool {
+    matches!(err.errno(), 32 | -32 | 11 | -11) && err.errno() != 0
+}
+
+pub fn recover(pcm: &PCM) -> io::Result<()> {
+    match pcm.prepare() {
+        Ok(()) => Ok(()),
+        Err(err) => Err(to_io(err)),
+    }
+}

@@ -46,6 +46,10 @@ impl Transcriber {
         while start.elapsed() < Duration::from_secs(seconds) {
             let frames = match pcm_io.readi(&mut buffer) {
                 Ok(frames) => frames,
+                Err(err) if audio::is_overrun(&err) => {
+                    audio::recover(&pcm)?;
+                    continue;
+                }
                 Err(err) => return Err(audio::to_io(err)),
             };
             mono.clear();
@@ -112,6 +116,10 @@ impl Transcriber {
         while start.elapsed() < Duration::from_secs(max_seconds) {
             let frames = match pcm_io.readi(&mut buffer) {
                 Ok(frames) => frames,
+                Err(err) if audio::is_overrun(&err) => {
+                    audio::recover(&pcm)?;
+                    continue;
+                }
                 Err(err) => return Err(audio::to_io(err)),
             };
             let chunk = &buffer[..frames * 2];
