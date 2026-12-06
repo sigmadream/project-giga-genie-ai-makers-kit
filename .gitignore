@@ -6,3 +6,6 @@ models/
 
 *.swp
 *.swo
+dist/
+aimk-dist/
+*.zip

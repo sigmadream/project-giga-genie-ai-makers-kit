@@ -138,7 +138,7 @@ fn run(command: &str, args: &[String], out: &mut Vec<u8>) -> Result<(), AppError
             let model = args
                 .get(2)
                 .cloned()
-                .unwrap_or_else(|| stt::MODEL_PATH.into());
+                .unwrap_or_else(stt::default_model_path);
             let _mic = stt::enable_mic()?;
             outln!("loading model {model} ...");
             let transcriber = stt::Transcriber::open(&model)?;
@@ -158,7 +158,7 @@ fn run(command: &str, args: &[String], out: &mut Vec<u8>) -> Result<(), AppError
             let model = args
                 .get(2)
                 .cloned()
-                .unwrap_or_else(|| stt::MODEL_PATH.into());
+                .unwrap_or_else(stt::default_model_path);
             let _mic = stt::enable_mic()?;
             outln!("loading model {model} ...");
             let transcriber = stt::Transcriber::open(&model)?;

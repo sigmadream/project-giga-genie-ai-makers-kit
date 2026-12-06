@@ -8,6 +8,7 @@
 - [빌드와 배포](./docs/build.md)
 - [받아쓰기 구현](./docs/dictation.md)
 - [테스트 체크리스트](./docs/test-plan.md)
+- [단독 배포](./docs/deploy.md)
 - [문제 해결](./docs/troubleshooting.md)
 
 ## 빠른 시작

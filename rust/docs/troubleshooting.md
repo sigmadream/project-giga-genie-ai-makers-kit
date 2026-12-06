@@ -61,9 +61,11 @@ amixer -c 2 sget PCM
 
 원인: 공유 라이브러리가 링크 경로에 없습니다.
 
+저장소 `lib/libvosk.so`가 있는지 확인합니다. 빌드 스크립트가 그 경로를 링크하고 `$ORIGIN` RUNPATH를 박으므로 `/usr/local/lib` 설치는 필요하지 않습니다.
+
 ```
-echo pi | sudo -S cp ~/rasp4/lib/libvosk.so /usr/local/lib/
-echo pi | sudo -S /sbin/ldconfig
+ls lib/libvosk.so
+ldd rust/target/release/aimk | grep vosk
 ```
 
 ## 로컬(macOS)에서 빌드 실패

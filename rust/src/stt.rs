@@ -6,7 +6,28 @@ use std::time::{Duration, Instant};
 use vosk::{CompleteResult, DecodingState, Model, Recognizer};
 
 pub const SAMPLE_RATE: u32 = 16_000;
-pub const MODEL_PATH: &str = "models/vosk-model-small-ko-0.22";
+pub const MODEL_DIR: &str = "vosk-model-small-ko-0.22";
+
+/// Finds the model relative to the executable so the deployment folder can be
+/// moved anywhere: <deploy>/models, <project>/models, or the current directory.
+pub fn default_model_path() -> String {
+    let mut candidates: Vec<std::path::PathBuf> = Vec::new();
+    if let Ok(exe) = std::env::current_exe() {
+        if let Some(dir) = exe.parent() {
+            candidates.push(dir.join("../models").join(MODEL_DIR));
+            candidates.push(dir.join("../../models").join(MODEL_DIR));
+            candidates.push(dir.join("../../../models").join(MODEL_DIR));
+        }
+    }
+    candidates.push(std::path::PathBuf::from("models").join(MODEL_DIR));
+
+    for candidate in &candidates {
+        if candidate.is_dir() {
+            return candidate.to_string_lossy().into_owned();
+        }
+    }
+    candidates[0].to_string_lossy().into_owned()
+}
 
 pub struct Transcriber {
     model: Model,

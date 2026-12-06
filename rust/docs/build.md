@@ -14,13 +14,13 @@
 ## 받아쓰기 엔진과 모델
 
 - 엔진: Vosk (오프라인, 스트리밍)
-- 라이브러리: `libvosk.so` (aarch64) → `/usr/local/lib/`에 두고 `/sbin/ldconfig` 실행
-- 모델: `~/rasp4/models/vosk-model-small-ko-0.22` (압축 83MB, 해제 253MB)
+- 라이브러리: `libvosk.so` (aarch64) → 저장소 `lib/`에 두고 빌드 시 `build.rs`가 링크합니다. 시스템 설치가 필요 없습니다.
+- 모델: `models/vosk-model-small-ko-0.22` (압축 83MB, 해제 253MB). 저장소에는 넣지 않고 릴리스 자산으로 배포합니다.
 
 모델을 다시 받아야 할 때:
 
 ```
-mkdir -p ~/rasp4/models && cd ~/rasp4/models
+mkdir -p models && cd models
 curl -LO https://alphacephei.com/vosk/models/vosk-model-small-ko-0.22.zip
 unzip vosk-model-small-ko-0.22.zip
 ```
@@ -52,7 +52,7 @@ I2C는 표준 파일 입출력과 `ioctl`로 직접 제어하므로 추가 크�
 
 ## 실행 위치
 
-모델 경로가 `models/vosk-model-small-ko-0.22`로 상대 경로이므로 프로젝트 루트(`~/rasp4`)에서 실행합니다. 다른 위치에서 실행하려면 두 번째 인자로 모델 경로를 넘깁니다.
+모델은 실행 파일 위치를 기준으로 자동 탐색합니다(`bin/../models`, `bin/../../models`, `bin/../../../models`, 현재 디렉터리의 `models` 순서). 어디서 실행해도 되고, 다른 모델을 쓰려면 두 번째 인자로 경로를 넘깁니다.
 
 ```
 ./rust/target/debug/aimk dictate 5 /절대/경로/모델
