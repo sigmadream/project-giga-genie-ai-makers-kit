@@ -47,6 +47,12 @@ grep -nE "^(dtparam=i2s|dtoverlay=googlevoicehat)" /boot/firmware/config.txt
 amixer -c 2 sget PCM
 ```
 
+## 캡처에서 Broken pipe(32) 오류
+
+증상: 앞선 녹음이나 재생 직후 `listen`·`dictate`를 실행하면 `snd_pcm_readi`가 EPIPE로 실패.
+
+원인: ALSA 캡처 버퍼 overrun입니다. 현재 구현은 overrun을 만나면 PCM을 다시 prepare하고 계속 읽으므로 같은 오류가 나면 로그를 알려주세요.
+
 ## 재생이 끝나지 않고 멈춤
 
 원인: 이전 구현에서 마지막 샘플을 무한히 다시 쓰는 문제가 있었습니다. 현재 코드는 남은 프레임을 계산해 처리하고, EAGAIN이면 잠시 대기합니다. 같은 증상이 보이면 재생 길이를 확인해 알려주세요.
