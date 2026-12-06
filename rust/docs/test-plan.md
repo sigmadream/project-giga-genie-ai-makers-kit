@@ -15,7 +15,7 @@ cd ~/rasp4
 cat /proc/asound/cards
 ```
 
-- 기대: card 2(Headphones), card 3(voicehat)이 있어야 합니다. card 3이 없으면 재부팅 후 `dtparam=i2s=on`과 `dtoverlay=googlevoicehat-soundcard` 적용 여부를 확인합니다.
+- 기대: card 3(voicehat)이 있어야 합니다. card 3이 없으면 재부팅 후 `dtparam=i2s=on`과 `dtoverlay=googlevoicehat-soundcard` 적용 여부를 확인합니다. 캡처와 재생 모두 card 3을 씁니다.
 
 ```
 /sbin/ldconfig -p | grep vosk

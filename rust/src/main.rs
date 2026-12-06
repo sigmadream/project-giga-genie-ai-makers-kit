@@ -180,7 +180,7 @@ fn run(command: &str, args: &[String], out: &mut Vec<u8>) -> Result<(), AppError
             outln!("gpio: LED=BCM6, BUTTON=BCM5 (pull-up, active low), MIC_CTRL=BCM26");
             outln!("i2c: AMP=AD82011 at 0x34 on /dev/i2c-1");
             outln!(
-                "audio: capture={} (voicehat I2S), playback={}",
+                "audio: capture={} (voicehat I2S), playback={} (voicehat I2S)",
                 mic::DEFAULT_CAPTURE_DEVICE,
                 mic::DEFAULT_PLAYBACK_DEVICE
             );

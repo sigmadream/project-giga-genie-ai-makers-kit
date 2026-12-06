@@ -76,14 +76,14 @@
 
 ### 오디오 장치
 
-현재 ALSA에는 재생 장치만 존재하고 캡처 장치가 없습니다.
+현재 ALSA에는 재생 장치와 캡처 장치가 함께 있습니다.
 
 - card 0: vc4hdmi0 (HDMI 재생)
 - card 1: vc4hdmi1 (HDMI 재생)
-- card 2: bcm2835 Headphones (3.5mm 재생)
-- 캡처 장치(`arecord -l`): 없음
+- card 2: bcm2835 Headphones (3.5mm 재생, 사용하지 않음)
+- card 3: snd_rpi_googlevoicehat_soundcard (voiceHAT I2S, 캡처와 재생 모두 사용)
 
-즉 마이크로 들어오는 음성을 받으려면 I2S 사운드 카드를 커널에 올려야 하고, 스피커로 내보내는 경로는 앰프 초기화 후 사용할 수 있습니다.
+물리 키트의 마이크와 스피커는 모두 card 3(voiceHAT I2S)에 연결됩니다. 캡처는 `plughw:3`, 재생도 `plughw:3`으로 지정합니다. 3.5mm 잭(card 2)으로 재생하면 명령은 성공하지만 실제로는 소리가 나지 않습니다.
 
 ### 커널 부팅 설정
 

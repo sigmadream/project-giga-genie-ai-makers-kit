@@ -31,7 +31,7 @@ grep -nE "^(dtparam=i2s|dtoverlay=googlevoicehat)" /boot/firmware/config.txt
 
 원인: 이 구성에는 기본 장치 별칭이 없습니다.
 
-해결: 항상 `plughw:2`(재생), `plughw:3`(캡처)로 지정합니다.
+해결: 항상 `plughw:3`으로 지정합니다. 캡처와 재생이 같은 voiceHAT I2S 카드입니다.
 
 ## 스피커가 조용함
 
@@ -41,10 +41,10 @@ grep -nE "^(dtparam=i2s|dtoverlay=googlevoicehat)" /boot/firmware/config.txt
 ./rust/target/debug/aimk amp-init
 ```
 
-3.5mm 잭 볼륨도 확인합니다.
+재생 장치가 `plughw:3`(voiceHAT I2S)인지 확인합니다. 3.5mm 잭(card 2)으로 재생하면 명령은 성공하지만 실제로는 소리가 나지 않습니다.
 
 ```
-amixer -c 2 sget PCM
+speaker-test -D plughw:3 -c 2 -t sine -f 440 -l 1
 ```
 
 ## 캡처에서 Broken pipe(32) 오류

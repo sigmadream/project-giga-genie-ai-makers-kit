@@ -3,7 +3,7 @@ use gpiocdev::{Error, Request};
 
 pub const MIC_CTRL_OFFSET: u32 = 26;
 pub const DEFAULT_CAPTURE_DEVICE: &str = "plughw:3";
-pub const DEFAULT_PLAYBACK_DEVICE: &str = "plughw:2";
+pub const DEFAULT_PLAYBACK_DEVICE: &str = "plughw:3";
 
 pub struct Mic {
     request: Option<Request>,

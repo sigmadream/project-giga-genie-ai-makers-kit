@@ -62,8 +62,10 @@ dtoverlay=googlevoicehat-soundcard
 
 ### 오디오 장치 번호
 
-- card 2: `bcm2835 Headphones` (3.5mm 잭, 스피커 출력) → 재생은 `plughw:2`
-- card 3: voiceHAT I2S (마이크 입력) → 캡처는 `plughw:3`
+- card 2: `bcm2835 Headphones` (3.5mm 잭) → 사용하지 않음
+- card 3: voiceHAT I2S → 캡처는 `plughw:3`, 재생도 `plughw:3`
+
+물리 키트의 스피커는 3.5mm 잭이 아니라 voiceHAT I2S 출력에 연결되어 있습니다. `plughw:2`로 재생하면 ALSA는 성공하지만 실제로는 소리가 나지 않습니다. 실제 장치에서 `speaker-test -D plughw:3`으로 소리를 확인했습니다.
 
 `default` 장치 별칭은 이 장치 구성에서 열리지 않습니다. 항상 `plughw` 형식으로 지정합니다.
 
