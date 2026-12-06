@@ -116,11 +116,11 @@
 - 마이크 제어 핀(BOARD 37 = GPIO26): `rust/docs/hardware.md`
 - 피드백 음원 `sample_sound.wav`, `sample_yes.wav`: `rust/assets`
 
-원본이 필요하면 초기 커밋에서 꺼낼 수 있습니다.
+원본이 필요하면 초기 커밋에서 꺼낼 수 있습니다. 단 Firebase 서비스 계정 키 파일은 유출 방지를 위해 공개 이력에서 완전히 삭제했으므로 꺼낼 수 없습니다.
 
 ```
-git show e25b5a2 --stat
-git show e25b5a2:lib/libkwscmdapi.so > libkwscmdapi.so
+git show 4b9ff30 --stat
+git show 4b9ff30:driver/AIMakersKit-DriverPackage.tgz > AIMakersKit-DriverPackage.tgz
 ```
 
 ### 32bit 전용 바이너리
