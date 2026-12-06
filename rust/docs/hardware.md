@@ -70,5 +70,5 @@ dtoverlay=googlevoicehat-soundcard
 ## 사용할 수 없는 것
 
 - KT 기가지니 클라우드(gRPC `gate.gigagenie.ai:4080`): 서비스 종료. DNS는 남아 있으나 포트가 닫혀 있습니다.
-- `lib/libkwscmdapi.so`, `python/install/ktkws-*.egg`: armv7l(32bit) 전용이라 aarch64 사용자 공간에서 로드할 수 없습니다.
-- `driver/AIMakersKit-DriverPackage.tgz`: 커널 4.9.41-v7+ 32bit 전제. 설치 스크립트를 실행하면 기존 오디오 구성이 바뀌므로 실행하지 않습니다.
+- 원본 호출어 감지 라이브러리(libkwscmdapi, 32bit)와 ktkws 확장 모듈: aarch64 사용자 공간에서 로드할 수 없습니다. 저장소에서는 제거했습니다.
+- 원본 드라이버 패키지: 커널 4.9.41-v7+ 32bit 전제였고, 설치 스크립트가 기존 오디오 구성을 바꾸므로 사용하지 않습니다. 저장소에서는 제거했고 필요한 값만 `rust/src/amp.rs`에 옮겼습니다.

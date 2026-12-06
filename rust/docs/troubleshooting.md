@@ -86,4 +86,4 @@ tail -f /tmp/build.log
 
 ## 클라우드 API 예제가 실패함
 
-원인: KT 기가지니 서비스가 종료되었습니다. `gate.gigagenie.ai:4080`이 닫혀 있습니다. `python/`, `nodejs/`의 gRPC 예제는 의도적으로 사용하지 않습니다.
+원인: KT 기가지니 서비스가 종료되었습니다. `gate.gigagenie.ai:4080`이 닫혀 있습니다. `python/`에 남은 참고 코드와 삭제된 `nodejs/` 예제처럼 gRPC를 쓰는 코드는 사용하지 않습니다.

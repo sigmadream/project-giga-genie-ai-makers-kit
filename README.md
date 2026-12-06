@@ -98,20 +98,34 @@
 
 ## 주의 사항
 
-### 원본 드라이버 패키지는 이 장치에 적용할 수 없습니다
+### 원본 배포 자료는 정리했습니다
 
-`driver/AIMakersKit-DriverPackage.tgz`는 Raspbian Stretch, 커널 4.9.41-v7+ 32bit를 전제로 만들어졌습니다. 현재 장치는 커널 6.18 aarch64이므로 아래와 같은 문제가 있습니다.
+초기 커밋에는 KT 원본 배포 자료 전체가 들어 있었습니다. 현재 장치(커널 6.18 aarch64)에서는 아래 항목을 쓸 수 없거나 목표와 무관해 저장소에서 제거했습니다.
 
-- `aimk-install.sh`가 `/lib/modules/4.9.41-v7+/...` 경로에 커널 모듈을 복사하므로 현재 커널에는 적용되지 않습니다.
-- `KT-GenieKit-I2S.ko`, `snd-soc-*.ko`는 32bit ARM relocatable 모듈이라 aarch64 커널에 로드할 수 없습니다.
-- init 스크립트가 `python`(Python 2)을 호출하지만 현재 장치에는 Python 2가 없습니다.
-- 스크립트가 `dtparam=audio=on`을 주석 처리하고 `snd_bcm2835`를 블랙리스트에 추가하므로, 실행하면 기존 오디오 장치 구성이 바뀝니다.
+| 제거한 항목 | 이유 |
+| --- | --- |
+| `nodejs/` | 커밋된 `node_modules` 58MB, 32bit 네이티브 모듈, 종료된 gRPC 예제 |
+| `driver/` | 커널 4.9.41-v7+ 32bit 전용 모듈과 설치 스크립트. 실행하면 현재 오디오 구성을 깨뜨림 |
+| `lib/` | armv7l(32bit) 호출어 감지 라이브러리 |
+| `data/kwsmodel.pack` | 호출어 감지 전용 모델. 클라우드 종료로 사용 불가 |
+| `data/gigagenieRPC.proto`, `ca-bundle.pem` | 종료된 gRPC 클라우드 전용 |
 
-따라서 이 패키지의 설치 스크립트는 실행하지 않고, 레지스터 값과 GPIO 제어 순서만 참고합니다.
+제거한 자료에서 실제로 필요했던 정보는 이미 옮겨 두었습니다.
+
+- AD82011 레지스터 초기값: `rust/src/amp.rs`의 `INIT_SEQUENCE`
+- 마이크 제어 핀(BOARD 37 = GPIO26): `rust/docs/hardware.md`
+- 피드백 음원 `sample_sound.wav`, `sample_yes.wav`: `rust/assets`
+
+원본이 필요하면 초기 커밋에서 꺼낼 수 있습니다.
+
+```
+git show e25b5a2 --stat
+git show e25b5a2:lib/libkwscmdapi.so > libkwscmdapi.so
+```
 
 ### 32bit 전용 바이너리
 
-`lib/libkwscmdapi.so`와 원본 ktkws 확장 모듈은 armv7l(32bit)용입니다. 64bit 사용자 공간에서는 로드할 수 없으므로 호출어 감지 기능은 별도 대응이 필요합니다.
+원본의 호출어 감지 라이브러리와 ktkws 확장 모듈은 armv7l(32bit)용이었습니다. 64bit 사용자 공간에서는 로드할 수 없어 현재는 버튼(BCM5)으로 대화를 시작합니다.
 
 ### 자격 증명
 
@@ -137,14 +151,12 @@ grep -vE '^#|^$' /boot/firmware/config.txt
 ## Directory
 
 ```
-data/       : KWS model data, Sound data, etc.
-driver/     : AI Makers Kit Drivers Package(audio/mic)
-lib/        : GiGA Genie KWS shared library for Raspberry Pi
-nodejs/     : Node.js support
+rust/       : 로컬 받아쓰기 구현, 문서, 피드백 음원
 python/     : 원본 참고 자료(LED/버튼/I2C 드라이버 몇 개만 보존)
 ref/        : 키트 구성품 사진
+AGENTS.md   : 프로젝트 목표와 작업 기준
 LICENSE     : MIT License
-README.md   : this file
+README.md   : 이 문서
 ```
 
 ## License

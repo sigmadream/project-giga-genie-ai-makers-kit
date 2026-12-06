@@ -32,4 +32,6 @@ cd ~/rasp4
 
 ## 기존 자료
 
-`python/`, `nodejs/`, `driver/`, `lib/`, `data/`는 원본 KT 배포 자료입니다. 하드웨어 제어 방식과 API 구조를 확인하기 위한 참고 자료이며 실행 대상이 아닙니다. 자세한 판단 근거는 [하드웨어 문서](./docs/hardware.md)에 정리했습니다.
+`python/`은 원본 KT 배포 자료 중 일부만 남긴 참고 자료입니다. `nodejs/`, `driver/`, `lib/`, `data/`는 제거했고 초기 커밋에만 남아 있습니다. 판단 근거는 [하드웨어 문서](./docs/hardware.md)에 정리했습니다.
+
+피드백 음원은 `rust/assets/`에 있습니다.
