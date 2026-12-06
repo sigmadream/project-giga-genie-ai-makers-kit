@@ -1,16 +1,10 @@
-# GiGA Genie AI Makers Kit
+# GiGA Genie AI Makers Kit for 2026
 
-> GiGA Genie AI Makers Kit은 공식 저장소가 삭제되고 관련 자료도 폐기되어 더 이상 원본 자료를 받을 수 없습니다. 이 저장소는 보존된 SDK 자료와 실제 조립된 장치 위에서 다시 작성한 구현을 담습니다.
-
-GiGA Genie AI Makers Kit은 Raspberry Pi와 마이크/스피커 키트로 구성됩니다. 이 저장소에는 원본 SDK의 예제 코드가 보존되어 있습니다.
-
-## 개발 방향
-
-- `python/`, `nodejs/`의 기존 예제는 하드웨어 제어 방식과 API 사용법을 확인하기 위한 참고 자료로만 사용합니다.
-- 실제 동작 코드는 이 장치에서 직접 검증하면서 새로 작성합니다.
-- 원본 예제는 Python 2와 Raspbian Stretch(커널 4.9)를 전제로 하므로 현재 장치 환경에서는 그대로 실행되지 않습니다.
+> GiGA Genie AI Makers Kit은 공식 저장소가 삭제되고 관련 자료도 폐기되어 더 이상 원본 자료를 받을 수 없습니다. 이 저장소는 보존된 SDK 자료와 실제 조립된 장치 위에서 다시 작성한 구현을 담습니다. GiGA Genie AI Makers Kit은 Raspberry Pi와 마이크/스피커 키트로 구성됩니다. 소프트웨어가 제대로 작동하지 않기 떄문에, 해당 소프트웨어를 작동시킬 수 있도록 수정하였습니다. 하드웨어는 기존의 것을 그대로 활용하도록 하겠습니다.
 
 ## 하드웨어 사양
+
+마이크/스피커 키트를 부스트 킷과 함께 라즈베리파이에 조립한 상태입니다.
 
 ### 본체
 
@@ -24,7 +18,7 @@ GiGA Genie AI Makers Kit은 Raspberry Pi와 마이크/스피커 키트로 구성
 
 - Debian GNU/Linux 13 (trixie), 64bit(aarch64)
 - 커널 6.18.65+rpt-rpi-v8
-- 계정 `pi`, sudo 및 audio, video, gpio, i2c, spi 그룹 소속
+- 계정 `pi` (root 권한)
 
 ### 네트워크
 
@@ -37,17 +31,6 @@ GiGA Genie AI Makers Kit은 Raspberry Pi와 마이크/스피커 키트로 구성
 - 설치됨: numpy 2.2.4, gpiozero, lgpio, smbus, smbus2, RPi.GPIO 0.7.2, i2c-tools, ffmpeg 7.1.5, chromium 156
 - 미설치: PyAudio 본체(`types-pyaudio` 스텁만 존재), grpcio, Node.js/npm, mplayer
 
-## 장치 연결
-
-KT에서 판매한 마이크/스피커 키트를 부스트 킷과 함께 라즈베리파이에 조립한 상태입니다.
-
-### 확인된 연결 상태
-
-- 스피커 앰프(AD82011): I2C 버스 1에서 응답 확인
-- 마이크(CX20921): GPIO 제어선과 I2S 데이터선으로 연결되나, I2S가 커널에서 활성화되지 않아 오디오 입력 장치가 생성되지 않음
-- LED: GPIO 출력으로 동작 가능
-- 버튼: GPIO 입력으로 연결됨
-
 ### I2C
 
 사용 버스는 1번(`/dev/i2c-1`, GPIO2/GPIO3)이며 커널 설정에 `dtparam=i2c_arm=on`이 적용되어 있습니다. 스캔 결과 응답한 장치는 0x34 하나입니다.
@@ -57,8 +40,6 @@ KT에서 판매한 마이크/스피커 키트를 부스트 킷과 함께 라즈�
 | 버스 | i2c-1 |
 | 주소 | 0x34 |
 | 장치 | AD82011 스피커 앰프 |
-
-`i2c-20`, `i2c-21`은 brcmstb HDMI DDC 버스로, 스캔 시 다수의 주소가 보이는 것은 정상이며 실제 센서가 아닙니다.
 
 앰프 레지스터를 읽은 결과는 아래와 같습니다. 원본 초기화 스크립트(`SPK-AD82011-Init.py`)가 기록하는 값과 다르므로, 초기화가 적용되지 않은 상태로 판단됩니다.
 
@@ -91,7 +72,7 @@ KT에서 판매한 마이크/스피커 키트를 부스트 킷과 함께 라즈�
 | LED | 31 | GPIO6 | 출력 | low | PWM 제어, 원본 코드는 `GPIO_LED=31` |
 | I2S (마이크 입력) | - | GPIO18, GPIO19, GPIO20, GPIO21 | 미설정 | input | I2S 비활성 상태 |
 
-원본 코드는 모두 `GPIO.setmode(GPIO.BOARD)` 기준이므로 BOARD 29, 31을 그대로 쓰면 BCM 5, 6으로 매핑됩니다. 새로 작성하는 코드에서는 BCM 번호를 명시하는 편이 혼동이 없습니다.
+원본 코드는 모두 `GPIO.setmode(GPIO.BOARD)` 기준이므로 BOARD 29, 31을 그대로 쓰면 BCM 5, 6으로 매핑됩니다. 새로 작성하는 코드에서는 BCM 번호를 명시하도록 하겠습니다.
 
 ### 오디오 장치
 
@@ -130,11 +111,11 @@ KT에서 판매한 마이크/스피커 키트를 부스트 킷과 함께 라즈�
 
 ### 32bit 전용 바이너리
 
-`lib/libkwscmdapi.so`와 `python/install/ktkws-*.egg`는 armv7l(32bit)용입니다. 64bit 사용자 공간에서는 로드할 수 없으므로 호출어 감지 기능은 별도 대응이 필요합니다.
+`lib/libkwscmdapi.so`와 원본 ktkws 확장 모듈은 armv7l(32bit)용입니다. 64bit 사용자 공간에서는 로드할 수 없으므로 호출어 감지 기능은 별도 대응이 필요합니다.
 
 ### 자격 증명
 
-`python/gkit.config`와 여러 예제 파일에 기가지니 클라이언트 키가 평문으로 들어 있고, `python/you-shall-not-pass-c59f3-firebase-adminsdk-*.json`은 Firebase 서비스 계정 키로 보입니다. 사용 전에 폐기하고 새 키로 교체하는 것을 권장합니다.
+원본 예제에는 기가지니 클라이언트 키가 평문으로 들어 있었고 Firebase 서비스 계정 키도 포함되어 있었습니다. 두 종류 모두 삭제했으니, 이미 노출된 키라면 발급처에서 폐기해야 합니다. 전체 이력은 초기 커밋에 남아 있습니다.
 
 ## 검증 명령
 
@@ -160,7 +141,7 @@ data/       : KWS model data, Sound data, etc.
 driver/     : AI Makers Kit Drivers Package(audio/mic)
 lib/        : GiGA Genie KWS shared library for Raspberry Pi
 nodejs/     : Node.js support
-python/     : Python support
+python/     : 원본 참고 자료(LED/버튼/I2C 드라이버 몇 개만 보존)
 ref/        : 키트 구성품 사진
 LICENSE     : MIT License
 README.md   : this file
@@ -168,4 +149,4 @@ README.md   : this file
 
 ## License
 
-[MIT license.](https://github.com/gigagenie/ai-makers-kit/blob/master/LICENSE)
+MIT
