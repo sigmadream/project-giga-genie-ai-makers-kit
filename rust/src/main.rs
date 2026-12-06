@@ -161,7 +161,11 @@ fn main() -> Result<(), AppError> {
             println!("model: Raspberry Pi 4 Model B Rev 1.4");
             println!("gpio: LED=BCM6, BUTTON=BCM5 (pull-up, active low), MIC_CTRL=BCM26");
             println!("i2c: AMP=AD82011 at 0x34 on /dev/i2c-1");
-            println!("audio: capture=plughw:3 (voicehat I2S), playback=default");
+            println!(
+                "audio: capture={} (voicehat I2S), playback={}",
+                mic::DEFAULT_CAPTURE_DEVICE,
+                mic::DEFAULT_PLAYBACK_DEVICE
+            );
         }
         "record" => {
             let seconds: u64 = args
