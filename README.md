@@ -28,8 +28,8 @@
 ### 소프트웨어 현황
 
 - Python 3.13.5, pip 25.1.1
-- 설치됨: numpy 2.2.4, gpiozero, lgpio, smbus, smbus2, RPi.GPIO 0.7.2, i2c-tools, ffmpeg 7.1.5, chromium 156
-- 미설치: PyAudio 본체(`types-pyaudio` 스텁만 존재), grpcio, Node.js/npm, mplayer
+- 설치됨: numpy 2.2.4, gpiozero, lgpio, smbus, smbus2, RPi.GPIO 0.7.2, i2c-tools, ffmpeg 7.1.5, chromium 156, Flask 3.1.1
+- 미설치: PyAudio 본체(`types-pyaudio` 스텁만 존재), grpcio, Node.js/npm, mplayer, espeak 등 TTS
 
 ### I2C
 
@@ -85,6 +85,8 @@
 
 물리 키트의 마이크와 스피커는 모두 card 3(voiceHAT I2S)에 연결됩니다. 캡처는 `plughw:3`, 재생도 `plughw:3`으로 지정합니다. 3.5mm 잭(card 2)으로 재생하면 명령은 성공하지만 실제로는 소리가 나지 않습니다.
 
+캡처와 재생의 동시 사용(풀 듀플렉스)은 되지만, 마이크는 한 프로세스만 점유할 수 있습니다. 동시 캡처를 시도하면 `Device or resource busy`로 실패합니다.
+
 ### 커널 부팅 설정
 
 `/boot/firmware/config.txt`의 현재 관련 항목은 아래와 같습니다.
@@ -133,7 +135,7 @@ git show 4b9ff30:driver/AIMakersKit-DriverPackage.tgz > AIMakersKit-DriverPackag
 
 ## 검증 명령
 
-장치에서 아래 명령으로 상태를 확인했습니다.
+장치에서 아래 명령으로 상태를 확인했습니다. 실제 실행 결과와 알려진 문제는 [테스트 체크리스트](./rust/docs/test-plan.md)에 정리했습니다.
 
 ```
 cat /proc/device-tree/model
@@ -141,12 +143,20 @@ uname -a
 cat /etc/os-release
 free -h ; df -h /
 vcgencmd measure_temp ; vcgencmd get_throttled
-i2cdetect -y 1
-i2cget -y 1 0x34 0x25
-pinctrl get 0-27
+/usr/sbin/i2cdetect -y 1
+/usr/sbin/i2cget -y 1 0x34 0x25
+pinctrl get 5 ; pinctrl get 6 ; pinctrl get 26
 cat /proc/asound/cards ; arecord -l ; aplay -l
 grep -vE '^#|^$' /boot/firmware/config.txt
+speaker-test -D plughw:3 -c 2 -t sine -f 440 -l 1
 ```
+
+## 앞으로의 계획
+
+- [앞으로의 작업](./rust/docs/roadmap.md): 현재 구조에서 개선할 항목과 우선순위
+- [아케이드 버튼과 LED 활용](./rust/docs/button.md): push-to-talk, 상태 표시, 소리 피드백
+- [GUI 프로그램 방안](./rust/docs/gui.md): Rust 데스크톱 앱으로 배포하는 방안
+- [로컬 웹 계획](./rust/docs/web.md): 브라우저에서 동작하기 위한 구조
 
 ## Directory
 
@@ -154,6 +164,8 @@ grep -vE '^#|^$' /boot/firmware/config.txt
 rust/       : 로컬 받아쓰기 구현, 문서, 피드백 음원
 python/     : 원본 참고 자료(LED/버튼/I2C 드라이버 몇 개만 보존)
 ref/        : 키트 구성품 사진
+scripts/    : 단독 배포 패키지 생성
+lib/        : libvosk.so(aarch64)
 AGENTS.md   : 프로젝트 목표와 작업 기준
 LICENSE     : MIT License
 README.md   : 이 문서
